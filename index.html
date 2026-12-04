@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio y landing page navideña de Giovani, estudiante de Ingeniería de Sistemas." />
+  <title>Giovani | Estudiante de Sistemas — Edición Navideña</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cuadrícula estilo circuito geek -->
+  <div class="geek-grid" aria-hidden="true"></div>
+
+  <!-- Lienzo de nieve interactiva -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda superior de luces navideñas -->
+  <div class="holiday-lights" aria-hidden="true" id="holiday-lights"></div>
+
+  <!-- Barra de navegación -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#inicio" class="brand" aria-label="Inicio - Giovani">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3L18.2 8.2H13.8L16 3Z" fill="#FBBF24" />
+            <path d="M16 7L24 18H8L16 7Z" fill="#10B981" />
+            <path d="M16 13L26 25H6L16 13Z" fill="#059669" />
+            <rect x="14" y="25" width="4" height="4" rx="1" fill="#92400E" />
+            <circle cx="15" cy="14" r="1.3" fill="#F43F5E" />
+            <circle cx="19" cy="20" r="1.4" fill="#FBBF24" />
+            <circle cx="12" cy="21" r="1.3" fill="#38BDF8" />
+          </svg>
+        </span>
+        <span class="brand-text">&lt;Giovani<span class="brand-accent">/</span>&gt;</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#camara">Cámara</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          class="icon-btn"
+          id="toggle-music"
+          type="button"
+          title="Reproducir o pausar música navideña"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">🎵</span>
+          <span class="btn-label">Música</span>
+        </button>
+        <button
+          class="icon-btn"
+          id="toggle-snow"
+          type="button"
+          title="Activar o pausar nieve"
+          aria-pressed="true"
+        >
+          <span aria-hidden="true">❄️</span>
+          <span class="btn-label">Nieve</span>
+        </button>
+        <button
+          class="icon-btn"
+          id="toggle-geek-snow"
+          type="button"
+          title="Alternar entre copos clásicos y nieve binaria (0/1)"
+          aria-pressed="false"
+        >
+          <span class="mono" aria-hidden="true">01</span>
+          <span class="btn-label">Geek Snow</span>
+        </button>
+        <button
+          class="icon-btn"
+          id="toggle-lights"
+          type="button"
+          title="Encender o apagar luces navideñas"
+          aria-pressed="true"
+        >
+          <span aria-hidden="true">✨</span>
+          <span class="btn-label">Luces</span>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow hero-glow-emerald" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-crimson" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="holiday-pill">
+            <span class="pill-dot"></span>
+            <span class="mono">HTTP 200 OK</span>
+            <span class="pill-divider">•</span>
+            <span>Edición Navideña Geek 2026</span>
+            <span class="pill-divider">•</span>
+            <span id="christmas-countdown" class="mono">Calculando días...</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="snow-letters" data-text="¡Felices Fiestas!">¡Felices Fiestas!</span><br />
+            Soy <span class="text-gradient snow-letters snow-letters-inline" data-text="Giovani">Giovani</span>,<br />
+            <span class="hero-subtitle-serif">Estudiante de Sistemas</span>
+          </h1>
+
+          <p class="hero-description">
+            Apasionado por el desarrollo de software, la arquitectura de datos y las soluciones
+            tecnológicas que resuelven problemas reales. En esta temporada decembrina:
+            <code class="inline-code">while(diciembre) { code(); coffee(); }</code>
+          </p>
+
+          <div class="hero-cta">
+            <a href="#proyectos" class="btn btn-primary">
+              <span>Explorar proyectos</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contacto" class="btn btn-secondary">
+              <span>Enviar saludo</span>
+            </a>
+            <button type="button" class="btn btn-festive" id="gift-btn">
+              <span>🎁 Abrir regalo</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-value">Ingeniería de Sistemas</span>
+              <span class="meta-label">Formación académica</span>
+            </div>
+            <div class="meta-sep" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">Full Stack &amp; Redes</span>
+              <span class="meta-label">Área de enfoque</span>
+            </div>
+            <div class="meta-sep" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">Disponible</span>
+              <span class="meta-label">Proyectos &amp; prácticas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual interactivo: Terminal + Árbol de Código -->
+        <div class="hero-visual">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot gold"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title mono">giovani@navidad-2026: ~/portafolio</span>
+            </div>
+            <div class="terminal-body mono">
+              <div class="code-line"><span class="prompt">$</span> cat perfil.json</div>
+              <pre class="code-block"><code>{
+  <span class="key">"nombre"</span>: <span class="str">"Giovani"</span>,
+  <span class="key">"carrera"</span>: <span class="str">"Ingeniería de Sistemas"</span>,
+  <span class="key">"estado"</span>: <span class="str">"Construyendo el futuro"</span>,
+  <span class="key">"temporada"</span>: <span class="str">"Navidad 2026 🎄"</span>,
+  <span class="key">"combustible"</span>: [<span class="str">"Café"</span>, <span class="str">"Chocolate caliente"</span>]
+}</code></pre>
+
+              <div class="code-line"><span class="prompt">$</span> ./render-arbol.sh</div>
+              <div class="ascii-tree" aria-label="Árbol navideño en código">
+                <span class="star">★</span><br />
+                <span class="leaf">/</span><span class="ornament-r">*</span><span class="leaf">\</span><br />
+                <span class="leaf">/</span><span class="ornament-g">o</span><span class="leaf">~</span><span class="ornament-b">*</span><span class="leaf">\</span><br />
+                <span class="leaf">/</span><span class="ornament-b">*</span><span class="leaf">~</span><span class="ornament-r">o</span><span class="leaf">~</span><span class="ornament-g">*</span><span class="leaf">\</span><br />
+                <span class="leaf">/</span><span class="ornament-g">o</span><span class="leaf">~</span><span class="ornament-r">*</span><span class="leaf">~</span><span class="ornament-b">o</span><span class="leaf">~</span><span class="ornament-g">*</span><span class="leaf">\</span><br />
+                <span class="trunk">[___]</span>
+              </div>
+
+              <div class="terminal-status">
+                <span class="status-badge">404: GRINCH NOT FOUND</span>
+                <span class="status-note">100% Espíritu Geek &amp; Navideño</span>
+              </div>
+
+              <div class="terminal-cli" aria-label="Consola interactiva geek">
+                <div class="cli-chips">
+                  <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+                  <button type="button" class="cli-chip" data-cmd="specs">specs</button>
+                  <button type="button" class="cli-chip" data-cmd="santa">sudo santa</button>
+                  <button type="button" class="cli-chip" data-cmd="git">git log</button>
+                </div>
+                <div class="cli-output" id="cli-output" aria-live="polite">
+                  &gt; Haz clic en un comando o presiona <kbd>G</kbd> para modo binario.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">0x01 // SOBRE_MÍ</span>
+          <h2 class="section-title snow-letters" data-text="Código con propósito y calidez navideña">Código con propósito y calidez navideña</h2>
+          <p class="section-subtitle">
+            Como estudiante de Ingeniería de Sistemas, disfruto transformar ideas complejas en
+            sistemas eficientes, escalables y fáciles de usar.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-main">
+            <h3>¿Quién es Giovani?</h3>
+            <p>
+              Soy estudiante de Sistemas enfocado en comprender tanto la base teórica (algoritmos,
+              estructuras de datos, bases de datos y redes) como la práctica moderna del desarrollo
+              web y la automatización.
+            </p>
+            <p>
+              Creo firmemente que la mejor tecnología es la que acerca a las personas. Por eso, en
+              esta época de Navidad, aprovecho para cerrar el año compartiendo lo que construyo y
+              preparándome para nuevos retos técnicos en 2027.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight-chip">⚡ Aprendizaje rápido</div>
+              <div class="highlight-chip">🧩 Pensamiento lógico</div>
+              <div class="highlight-chip">🤝 Trabajo en equipo</div>
+              <div class="highlight-chip">🎄 Creatividad festiva</div>
+            </div>
+          </article>
+
+          <div class="about-cards">
+            <article class="glass-card mini-card">
+              <div class="mini-icon">💻</div>
+              <h4>Desarrollo Web</h4>
+              <p>Interfaces limpias, responsivas y accesibles con HTML, CSS, JavaScript y frameworks modernos.</p>
+            </article>
+            <article class="glass-card mini-card">
+              <div class="mini-icon">🗄️</div>
+              <h4>Datos &amp; Backend</h4>
+              <p>Diseño de bases de datos relacionales, consultas SQL y APIs estructuradas.</p>
+            </article>
+            <article class="glass-card mini-card">
+              <div class="mini-icon">🛡️</div>
+              <h4>Sistemas &amp; Redes</h4>
+              <p>Fundamentos de Linux, control de versiones con Git y arquitectura cliente-servidor.</p>
+            </article>
+            <article class="glass-card mini-card">
+              <div class="mini-icon">🎅</div>
+              <h4>Espíritu de Equipo</h4>
+              <p>Colaboración académica, documentación clara y buena actitud ante cada bug.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="section section-alt" id="habilidades">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">0x02 // TECH_STACK</span>
+          <h2 class="section-title snow-letters" data-text="Herramientas en mi trineo técnico">Herramientas en mi trineo técnico</h2>
+          <p class="section-subtitle">
+            Tecnologías que utilizo en mis proyectos universitarios y prácticas personales.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar habilidades">
+          <button class="filter-btn active" data-filter="all" type="button">Todas</button>
+          <button class="filter-btn" data-filter="frontend" type="button">Frontend</button>
+          <button class="filter-btn" data-filter="backend" type="button">Backend &amp; Datos</button>
+          <button class="filter-btn" data-filter="tools" type="button">Sistemas &amp; Tools</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-top">
+              <span class="skill-name">HTML5 &amp; CSS3</span>
+              <span class="skill-badge mono">Frontend</span>
+            </div>
+            <p>Maquetación semántica, Flexbox, Grid y diseño adaptable.</p>
+            <div class="skill-bar"><span style="width: 90%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-top">
+              <span class="skill-name">JavaScript (ES6+)</span>
+              <span class="skill-badge mono">Frontend</span>
+            </div>
+            <p>Manipulación del DOM, asincronía y lógica interactiva en cliente.</p>
+            <div class="skill-bar"><span style="width: 82%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="backend">
+            <div class="skill-top">
+              <span class="skill-name">Python</span>
+              <span class="skill-badge mono">Backend</span>
+            </div>
+            <p>Algoritmos, automatización de tareas y desarrollo de servicios.</p>
+            <div class="skill-bar"><span style="width: 85%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="backend">
+            <div class="skill-top">
+              <span class="skill-name">Java / POO</span>
+              <span class="skill-badge mono">Backend</span>
+            </div>
+            <p>Programación orientada a objetos, patrones y estructuras de datos.</p>
+            <div class="skill-bar"><span style="width: 80%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="backend">
+            <div class="skill-top">
+              <span class="skill-name">SQL &amp; Bases de Datos</span>
+              <span class="skill-badge mono">Datos</span>
+            </div>
+            <p>Modelado entidad-relación, normalización y consultas optimizadas.</p>
+            <div class="skill-bar"><span style="width: 84%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="tools">
+            <div class="skill-top">
+              <span class="skill-name">Git &amp; GitHub</span>
+              <span class="skill-badge mono">Tools</span>
+            </div>
+            <p>Control de versiones, ramas, pull requests y colaboración.</p>
+            <div class="skill-bar"><span style="width: 86%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="tools">
+            <div class="skill-top">
+              <span class="skill-name">Linux &amp; Terminal</span>
+              <span class="skill-badge mono">Sistemas</span>
+            </div>
+            <p>Administración básica, scripting en Bash y despliegue local.</p>
+            <div class="skill-bar"><span style="width: 76%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-top">
+              <span class="skill-name">UI / UX Festivo</span>
+              <span class="skill-badge mono">Diseño</span>
+            </div>
+            <p>Tipografía clara, contraste accesible y microinteracciones cuidadas.</p>
+            <div class="skill-bar"><span style="width: 78%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">0x03 // REPOS_NAVIDEÑOS</span>
+          <h2 class="section-title snow-letters" data-text="Proyectos destacados">Proyectos destacados</h2>
+          <p class="section-subtitle">
+            Ejemplos de proyectos académicos y personales listos para personalizar y conectar con tus repositorios.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card glass-card">
+            <div class="project-banner banner-crimson">
+              <span class="project-emoji" aria-hidden="true">🎁</span>
+              <span class="project-year mono">2026</span>
+            </div>
+            <div class="project-body">
+              <h3>Organizador de Amigo Secreto</h3>
+              <p>
+                Aplicación web para sortear intercambios navideños sin repeticiones, con lista de
+                deseos y envío automático de asignaciones.
+              </p>
+              <div class="project-tags mono">
+                <span>JavaScript</span>
+                <span>Algoritmos</span>
+                <span>UI Web</span>
+              </div>
+              <button
+                class="project-btn"
+                type="button"
+                data-project="amigo-secreto"
+              >
+                Ver detalles →
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass-card">
+            <div class="project-banner banner-emerald">
+              <span class="project-emoji" aria-hidden="true">📊</span>
+              <span class="project-year mono">2026</span>
+            </div>
+            <div class="project-body">
+              <h3>Sistema de Inventario Académico</h3>
+              <p>
+                Plataforma CRUD con autenticación de usuarios, control de stock en tiempo real y
+                reportes exportables en base de datos relacional.
+              </p>
+              <div class="project-tags mono">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>REST API</span>
+              </div>
+              <button
+                class="project-btn"
+                type="button"
+                data-project="inventario"
+              >
+                Ver detalles →
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass-card">
+            <div class="project-banner banner-gold">
+              <span class="project-emoji" aria-hidden="true">❄️</span>
+              <span class="project-year mono">2026</span>
+            </div>
+            <div class="project-body">
+              <h3>Monitor de Red &amp; Servicios</h3>
+              <p>
+                Panel ligero para verificar latencia, estado de puertos locales y métricas de
+                disponibilidad desde una consola web limpia.
+              </p>
+              <div class="project-tags mono">
+                <span>Linux</span>
+                <span>Redes</span>
+                <span>Dashboard</span>
+              </div>
+              <button
+                class="project-btn"
+                type="button"
+                data-project="monitor-red"
+              >
+                Ver detalles →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección interactiva navideña -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="holiday-banner glass-card candy-cane-accent">
+          <div class="holiday-banner-text">
+            <span class="section-tag">✨ Deseo de Fin de Año</span>
+            <h2>Generador de Tarjeta Navideña Tech</h2>
+            <p>
+              Haz clic para generar un mensaje festivo al estilo de Ingeniería de Sistemas y compártelo con colegas o amigos.
+            </p>
+          </div>
+          <div class="holiday-wish-box">
+            <blockquote id="wish-output" class="wish-quote">
+              "Que tus compilaciones pasen a la primera, tus bases de datos estén respaldadas y tu Navidad brille con alegría."
+            </blockquote>
+            <div class="wish-actions">
+              <button type="button" class="btn btn-primary" id="new-wish-btn">
+                🎄 Nuevo mensaje
+              </button>
+              <button type="button" class="btn btn-secondary" id="copy-wish-btn">
+                📋 Copiar saludo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cámara en vivo con marco navideño -->
+    <section class="section" id="camara">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">0x04 // LIVE_WEBCAM_FEED</span>
+          <h2 class="section-title snow-letters" data-text="Cámara en Vivo — Modo Navidad">Cámara en Vivo — Modo Navidad</h2>
+          <p class="section-subtitle">
+            Activa tu cámara para incrustar lo que estás enfocando directamente en tu landing page, con marco de bastones navideños y captura de foto.
+          </p>
+        </div>
+
+        <div class="camera-layout">
+          <div class="glass-card camera-card candy-cane-frame">
+            <div class="camera-viewport" id="camera-viewport">
+              <video id="camera-video" autoplay playsinline muted></video>
+              <canvas id="snapshot-canvas" hidden></canvas>
+
+              <!-- Overlay HUD geek navideño -->
+              <div class="camera-hud" aria-hidden="true">
+                <span class="hud-badge mono" id="camera-hud-badge">● STANDBY // CAM_01</span>
+                <span class="hud-badge mono">❄️ NAVIDAD_CAM</span>
+              </div>
+
+              <!-- Adornos de bastones de navidad en las esquinas -->
+              <svg class="candy-corner candy-corner-tl" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M26 35 V15 C26 8, 13 8, 13 15" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+                <path d="M26 35 V15 C26 8, 13 8, 13 15" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 6" />
+              </svg>
+              <svg class="candy-corner candy-corner-tr" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M14 35 V15 C14 8, 27 8, 27 15" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+                <path d="M14 35 V15 C14 8, 27 8, 27 15" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 6" />
+              </svg>
+
+              <div class="camera-placeholder" id="camera-placeholder">
+                <span class="placeholder-icon" aria-hidden="true">📹</span>
+                <p>Haz clic en <strong>Encender cámara</strong> y acepta el permiso del navegador para ver tu enfoque en vivo.</p>
+              </div>
+            </div>
+
+            <div class="camera-controls">
+              <button type="button" class="btn btn-primary" id="camera-toggle-btn">
+                📹 Encender cámara
+              </button>
+              <button type="button" class="btn btn-secondary" id="camera-mirror-btn" aria-pressed="true">
+                🪞 Modo espejo
+              </button>
+              <button type="button" class="btn btn-festive" id="camera-snap-btn" disabled>
+                📸 Capturar foto
+              </button>
+            </div>
+            <p class="camera-status mono" id="camera-status" role="status" aria-live="polite">
+              Estado: Esperando activación de cámara.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section section-alt" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">0x05 // PING_CONTACTO</span>
+          <h2 class="section-title snow-letters" data-text="¿Conectamos esta Navidad?">¿Conectamos esta Navidad?</h2>
+          <p class="section-subtitle">
+            Estoy abierto a colaborar en proyectos estudiantiles, prácticas profesionales o charlar
+            sobre desarrollo y tecnología.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:giovani.sistemas@ejemplo.com" class="contact-item glass-card">
+              <span class="contact-icon">✉️</span>
+              <div>
+                <strong>Correo electrónico</strong>
+                <span class="mono">giovani.sistemas@ejemplo.com</span>
+              </div>
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="contact-item glass-card">
+              <span class="contact-icon">💻</span>
+              <div>
+                <strong>GitHub</strong>
+                <span class="mono">github.com/giovani-dev</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" class="contact-item glass-card">
+              <span class="contact-icon">🔗</span>
+              <div>
+                <strong>LinkedIn</strong>
+                <span class="mono">linkedin.com/in/giovani-sistemas</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form class="glass-card contact-form" id="contact-form">
+          <h3>Envíame un mensaje</h3>
+          <div class="form-group">
+            <label for="name">Tu nombre</label>
+            <input type="text" id="name" name="name" placeholder="Ej. Sofía Ramírez" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Tu correo</label>
+            <input type="email" id="email" name="email" placeholder="sofia@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="¡Hola Giovani! Me encantó tu landing navideña..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            Enviar mensaje navideño 🎅
+          </button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>
+        Diseñado con código, café y espíritu navideño por <strong>Giovani</strong> • Estudiante de Sistemas © 2026
+      </p>
+      <a href="#inicio" class="back-to-top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modal para detalles de proyecto o regalo navideño -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar ventana">✕</button>
+      <div class="modal-badge mono" id="modal-badge">Proyecto</div>
+      <h3 id="modal-title">Título</h3>
+      <p id="modal-description"></p>
+      <ul class="modal-list" id="modal-list"></ul>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modal-ok" type="button">¡Genial!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Reproductor de música navideña de fondo -->
+  <aside class="music-player glass-card" id="music-player" aria-label="Reproductor de música navideña">
+    <div class="music-meta">
+      <span class="music-icon" aria-hidden="true">🎶</span>
+      <div class="music-info">
+        <span class="music-label mono">NAVIDAD_FM</span>
+        <strong class="music-title" id="music-title">Mi Burrito Sabanero</strong>
+      </div>
+    </div>
+    <div class="music-controls">
+      <button
+        type="button"
+        class="music-btn"
+        id="music-play-btn"
+        aria-label="Reproducir o pausar música navideña"
+        title="Reproducir / Pausar"
+      >
+        ▶
+      </button>
+      <button
+        type="button"
+        class="music-btn"
+        id="music-next-btn"
+        aria-label="Siguiente villancico"
+        title="Siguiente canción"
+      >
+        ⏭
+      </button>
+      <input
+        type="range"
+        id="music-volume"
+        class="music-volume"
+        min="0"
+        max="100"
+        value="45"
+        aria-label="Volumen de la música navideña"
+        title="Volumen"
+      />
+    </div>
+  </aside>
+
+  <!-- Muñeco de nieve bonito + bastones de navidad a un costado -->
+  <aside class="snowman-widget" id="snowman-widget" aria-label="Muñeco de nieve navideño">
+    <div class="snowman-bubble mono" id="snowman-bubble">¡Hola Giovani! ❄️</div>
+    <button
+      type="button"
+      class="snowman-btn"
+      id="snowman-btn"
+      title="Haz clic para saludar al muñeco de nieve"
+      aria-label="Interactuar con el muñeco de nieve"
+    >
+      <svg class="snowman-svg" viewBox="0 0 150 185" width="132" height="164" aria-hidden="true">
+        <defs>
+          <radialGradient id="snowGrad" cx="38%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#e0f2fe" />
+            <stop offset="100%" stop-color="#bae6fd" />
+          </radialGradient>
+        </defs>
+
+        <!-- Base de nieve -->
+        <ellipse cx="75" cy="172" rx="58" ry="11" fill="#e0f2fe" opacity="0.88" />
+
+        <!-- Bastón de navidad izquierdo -->
+        <g transform="translate(8, 92) rotate(-14)">
+          <path d="M18 68 V18 C18 7, 3 7, 3 18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+          <path d="M18 68 V18 C18 7, 3 7, 3 18" fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 7" />
+        </g>
+
+        <!-- Bastón de navidad derecho -->
+        <g transform="translate(118, 96) rotate(14)">
+          <path d="M6 68 V18 C6 7, 21 7, 21 18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+          <path d="M6 68 V18 C6 7, 21 7, 21 18" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 7" />
+        </g>
+
+        <!-- Brazos de ramita -->
+        <g class="snowman-arm-left" stroke="#92400e" stroke-width="4" stroke-linecap="round">
+          <line x1="46" y1="108" x2="20" y2="88" />
+          <line x1="28" y1="94" x2="22" y2="80" />
+          <line x1="25" y1="92" x2="14" y2="95" />
+        </g>
+        <g class="snowman-arm-right" stroke="#92400e" stroke-width="4" stroke-linecap="round">
+          <line x1="104" y1="108" x2="130" y2="86" />
+          <line x1="122" y1="93" x2="128" y2="79" />
+          <line x1="125" y1="91" x2="136" y2="94" />
+        </g>
+
+        <!-- Cuerpo inferior -->
+        <circle cx="75" cy="138" r="34" fill="url(#snowGrad)" stroke="#ffffff" stroke-width="1.5" />
+        <!-- Torso -->
+        <circle cx="75" cy="96" r="25" fill="url(#snowGrad)" stroke="#ffffff" stroke-width="1.5" />
+        <!-- Botones -->
+        <circle cx="75" cy="92" r="2.8" fill="#0f172a" />
+        <circle cx="75" cy="105" r="2.8" fill="#0f172a" />
+        <circle cx="75" cy="127" r="2.8" fill="#0f172a" />
+
+        <!-- Bufanda navideña -->
+        <rect x="52" y="72" width="46" height="10" rx="5" fill="#e11d48" />
+        <rect x="82" y="76" width="11" height="28" rx="4" fill="#be123c" />
+        <line x1="82" y1="84" x2="93" y2="84" stroke="#fbbf24" stroke-width="2" />
+        <line x1="82" y1="93" x2="93" y2="93" stroke="#10b981" stroke-width="2" />
+
+        <!-- Cabeza -->
+        <circle cx="75" cy="56" r="20" fill="url(#snowGrad)" stroke="#ffffff" stroke-width="1.5" />
+        <!-- Mejillas sonrojadas -->
+        <circle cx="64" cy="59" r="3.2" fill="#fda4af" opacity="0.75" />
+        <circle cx="86" cy="59" r="3.2" fill="#fda4af" opacity="0.75" />
+        <!-- Ojos brillantes -->
+        <circle cx="68" cy="51" r="2.6" fill="#0f172a" />
+        <circle cx="82" cy="51" r="2.6" fill="#0f172a" />
+        <circle cx="68.8" cy="50.2" r="0.8" fill="#ffffff" />
+        <circle cx="82.8" cy="50.2" r="0.8" fill="#ffffff" />
+        <!-- Nariz de zanahoria -->
+        <polygon points="75,55 75,60 88,58" fill="#f97316" />
+        <!-- Sonrisa -->
+        <path d="M68 63 Q75 68 82 63" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Sombrero de copa -->
+        <rect x="51" y="34" width="48" height="6" rx="3" fill="#1e293b" />
+        <rect x="59" y="12" width="32" height="23" rx="3" fill="#0f172a" />
+        <rect x="59" y="29" width="32" height="5" fill="#e11d48" />
+        <!-- Hoja de acebo y cerezas -->
+        <circle cx="87" cy="31" r="2.5" fill="#fbbf24" />
+        <circle cx="83" cy="29" r="2.2" fill="#f43f5e" />
+      </svg>
+    </button>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
